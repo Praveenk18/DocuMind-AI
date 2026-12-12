@@ -6,6 +6,7 @@ import morgan from "morgan";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.routes";
 import documentRoutes from "./routes/document.routes";
+import chatRoutes from "./routes/chat.routes";
 
 dotenv.config();
 
@@ -15,9 +16,9 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
-app.use("/api/documents", documentRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
+app.use("/api/chat", chatRoutes);
 
 app.get("/health", (_req, res) => {
   res.json({
