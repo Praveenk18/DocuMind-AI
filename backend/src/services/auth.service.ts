@@ -1,5 +1,6 @@
 
 import bcrypt from "bcrypt";
+import { generateToken } from "../config/jwt";
 import {
   createUser,
   findUserByEmail,
@@ -50,9 +51,12 @@ export async function loginUser(
     throw new Error("Invalid email or password");
   }
 
+  const token = generateToken(user.id);
+
   return {
     id: user.id,
     name: user.name,
     email: user.email,
+    token,
   };
 }
