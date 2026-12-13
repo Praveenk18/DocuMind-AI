@@ -1,9 +1,13 @@
 import type { Response } from "express";
 import type { AuthRequest } from "../middleware/auth.middleware";
+import { unlink } from "node:fs/promises";
+import path from "node:path";
 
 import {
   createDocument,
   updateDocumentStatus,
+  findDocumentsByUserId,
+  deleteDocumentByUserId,
 } from "../models/document.model";
 
 import { processPdfDocument } from "../services/document-processing.service";
@@ -79,6 +83,87 @@ export async function uploadDocument(
 
     return res.status(500).json({
       message: "Document upload or processing failed",
+    });
+  }
+}
+
+
+export async function listDocuments(
+  req: AuthRequest,
+  res: Response
+) {
+  try {
+    if (!req.userId) {
+      return res.status(401).json({
+        message: "Unauthorized",
+      });
+    }
+
+    const documents = await findDocumentsByUserId(req.userId);
+
+    return res.status(200).json({
+      documents,
+    });
+  } catch (error) {
+    console.error("List documents error:", error);
+
+    return res.status(500).json({
+      message: "Failed to retrieve documents",
+    });
+  }
+}
+
+
+export async function deleteDocument(
+  req: AuthRequest,
+  res: Response
+) {
+  try {
+    if (!req.userId) {
+      return res.status(401).json({
+        message: "Unauthorized",
+      });
+    }
+
+    const documentId = Number(req.params.documentId);
+
+    if (!Number.isSafeInteger(documentId) || documentId <= 0) {
+      return res.status(400).json({
+        message: "Invalid document ID",
+      });
+    }
+
+    const document = await deleteDocumentByUserId(
+      documentId,
+      req.userId
+    );
+
+    if (!document) {
+      return res.status(404).json({
+        message: "Document not found",
+      });
+    }
+
+    const filePath = path.join(
+      process.cwd(),
+      "uploads",
+      document.stored_name
+    );
+
+    try {
+      await unlink(filePath);
+    } catch (error) {
+      console.error("Failed to delete physical PDF:", error);
+    }
+
+    return res.status(200).json({
+      message: "Document deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete document error:", error);
+
+    return res.status(500).json({
+      message: "Failed to delete document",
     });
   }
 }

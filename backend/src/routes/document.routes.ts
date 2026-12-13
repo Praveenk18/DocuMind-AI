@@ -3,7 +3,11 @@ import "dotenv/config";
 import { Router } from "express";
 import { upload } from "../config/upload";
 import { authenticateToken } from "../middleware/auth.middleware";
-import { uploadDocument } from "../controllers/document.controller";
+import {
+  uploadDocument,
+  listDocuments,
+  deleteDocument,
+} from "../controllers/document.controller";
 
 const router = Router();
 
@@ -14,4 +18,11 @@ router.post(
   uploadDocument
 );
 
+router.get("/", authenticateToken, listDocuments);
+
+router.delete(
+  "/:documentId",
+  authenticateToken,
+  deleteDocument
+);
 export default router;

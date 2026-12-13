@@ -62,3 +62,46 @@ export async function findDocumentByIdAndUserId(
     status: string;
   }>)[0] ?? null;
 }
+
+
+export async function findDocumentsByUserId(userId: number) {
+  const [rows] = await db.execute(
+    `SELECT id, original_name, file_size, status, created_at
+     FROM documents
+     WHERE user_id = ?
+     ORDER BY created_at DESC`,
+    [userId]
+  );
+
+  return rows;
+}
+
+
+export async function deleteDocumentByUserId(
+  documentId: number,
+  userId: number
+) {
+  const [rows] = await db.execute(
+    `SELECT stored_name
+     FROM documents
+     WHERE id = ? AND user_id = ?
+     LIMIT 1`,
+    [documentId, userId]
+  );
+
+  const documents = rows as Array<{
+    stored_name: string;
+  }>;
+
+  if (documents.length === 0) {
+    return null;
+  }
+
+  await db.execute(
+    `DELETE FROM documents
+     WHERE id = ? AND user_id = ?`,
+    [documentId, userId]
+  );
+
+  return documents[0];
+}

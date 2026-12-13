@@ -22,3 +22,6 @@ Thumbs.db
 
 # Uploaded user documents
 /backend/uploads/
+
+
+.env.local
