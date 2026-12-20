@@ -2,8 +2,10 @@
 import multer from "multer";
 import path from "path";
 import crypto from "crypto";
+import fs from "fs";
 
 const uploadDirectory = path.join(process.cwd(), "uploads");
+fs.mkdirSync(uploadDirectory, { recursive: true });
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
