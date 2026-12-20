@@ -16,7 +16,7 @@ export default function Home() {
           </div>
 
           <h1 className="text-xl font-bold">
-            ViralLens
+            DocuMind AI
           </h1>
 
           <span className="ml-2 text-sm text-slate-400">

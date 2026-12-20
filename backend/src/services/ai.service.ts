@@ -14,7 +14,7 @@ export async function generateAnswer(
   const response = await gemini.models.generateContent({
     model: GEMINI_CHAT_MODEL,
     contents: `
-You are ViralLens, an assistant that answers questions
+You are DocuMind AI, an assistant that answers questions
 using uploaded documents.
 
 Rules:

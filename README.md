@@ -2,7 +2,7 @@
 
 ## Overview
 
-ViralLens is a full-stack AI-powered document question-answering application built using Retrieval-Augmented Generation (RAG).
+DocuMind AI is a full-stack AI-powered document question-answering application built using Retrieval-Augmented Generation (RAG).
 
 Users can register, log in, upload PDF documents, and ask questions about their uploaded content. The application retrieves relevant document chunks using vector embeddings and generates answers with source references.
 
@@ -92,7 +92,7 @@ Clone the repository:
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
-cd ViralLens
+cd DocuMind-AI
 ```
 
 ### Backend configuration
@@ -181,7 +181,7 @@ Make sure MySQL is running and both environment files are configured before star
 
 ## AI and RAG Implementation
 
-ViralLens uses Retrieval-Augmented Generation (RAG) to answer questions using uploaded PDF content.
+DocuMind AI uses Retrieval-Augmented Generation (RAG) to answer questions using uploaded PDF content.
 
 ### Embedding generation
 - Document text is divided into chunks of approximately 1,000 characters.
