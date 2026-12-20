@@ -238,7 +238,7 @@ export default function DashboardPage() {
       <header className="flex items-center justify-between border-b border-slate-800 px-8 py-5">
         <div className="flex items-center gap-3">
           <MessageSquare className="text-blue-400" />
-          <h1 className="text-xl font-bold">ViralLens</h1>
+          <h1 className="text-xl font-bold">DocuMind AI</h1>
         </div>
 
         <button
