@@ -1,3 +1,4 @@
+import CurrentYear from "./components/CurrentYear";
 import {
   BrainCircuit,
   FileText,
@@ -357,7 +358,7 @@ export default function Home() {
           </div>
         </div>
         <p className="mt-8 text-center text-xs text-slate-600">
-          © {new Date().getFullYear()} DocuMind AI. Built as a full-stack AI project.
+          © <CurrentYear /> DocuMind AI. Built as a full-stack AI project.
         </p>
       </footer>
     </main>
