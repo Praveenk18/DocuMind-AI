@@ -10,6 +10,12 @@ export const db = mysql.createPool({
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "document_ai",
+  ...(process.env.DB_HOST && {
+    ssl: {
+      minVersion: "TLSv1.2",
+      rejectUnauthorized: true,
+    },
+  }),
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
